@@ -52,6 +52,9 @@ src/
 - Node.js 18+
 - SentimentIQ backend running on `http://localhost:8080`
 
+### 🔗 SentimentIQ Backend Repository
+- [Backend Repository](https://github.com/raphaelJ189/sentiment-analyzer-backend)
+
 ### Install & Run
 
 ```bash
@@ -129,3 +132,7 @@ Every page handles all five states explicitly — no blank screens or broken lay
 ## Design System
 
 All design tokens — colors, typography, spacing, border radii, and shadows — are defined as CSS custom properties inside `@theme {}` in `src/index.css`.
+
+## Related
+### 🔗 SentimentIQ Backend Repository
+- [Backend Repository](https://github.com/raphaelJ189/sentiment-analyzer-backend)
