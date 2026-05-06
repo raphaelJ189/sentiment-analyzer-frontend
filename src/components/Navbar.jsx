@@ -1,9 +1,9 @@
 import { NavLink } from "react-router-dom";
 
 const navItems = [
-  { to: "/", label: "SINGLE", icon: "◉" },
-  { to: "/batch", label: "BATCH", icon: "▤" },
-  { to: "/upload", label: "UPLOAD", icon: "⬆" },
+  { to: "/",       label: "Single" },
+  { to: "/batch",  label: "Batch"  },
+  { to: "/upload", label: "Upload" },
 ];
 
 export function Navbar() {
@@ -13,9 +13,8 @@ export function Navbar() {
         position: "sticky",
         top: 0,
         zIndex: 50,
-        background: "rgba(11,11,14,0.85)",
-        backdropFilter: "blur(12px)",
-        borderBottom: "1px solid var(--color-border-subtle)",
+        background: "var(--color-bg-base)",
+        borderBottom: "0.5px solid var(--color-border)",
       }}
     >
       <div
@@ -23,51 +22,39 @@ export function Navbar() {
           maxWidth: "1100px",
           margin: "0 auto",
           padding: "0 24px",
-          height: "60px",
+          height: "56px",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
         }}
       >
         {/* Logo */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "10px",
-          }}
-        >
-          {/* Amber mark */}
+        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
           <div
             style={{
               width: "28px",
               height: "28px",
-              borderRadius: "50%",
-              border: "2px solid var(--color-amber)",
+              borderRadius: "var(--radius-md)",
+              background: "var(--color-accent)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               flexShrink: 0,
             }}
           >
-            <div
-              style={{
-                width: "8px",
-                height: "8px",
-                borderRadius: "50%",
-                background: "var(--color-amber)",
-              }}
-            />
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <circle cx="7" cy="7" r="2.5" fill="white" />
+              <path d="M7 1v2M7 11v2M1 7h2M11 7h2" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
           </div>
-
           <div>
             <div
               style={{
-                fontFamily: "var(--font-display)",
-                fontWeight: 800,
+                fontFamily: "var(--font-sans)",
+                fontWeight: 500,
                 fontSize: "15px",
                 color: "var(--color-text-primary)",
-                letterSpacing: "-0.02em",
+                letterSpacing: "-0.01em",
                 lineHeight: 1,
               }}
             >
@@ -75,27 +62,19 @@ export function Navbar() {
             </div>
             <div
               style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: "9px",
+                fontFamily: "var(--font-sans)",
+                fontSize: "11px",
                 color: "var(--color-text-muted)",
-                letterSpacing: "0.1em",
                 marginTop: "2px",
               }}
             >
-              NLP ENGINE v1.0
+              NLP analysis
             </div>
           </div>
         </div>
 
-        {/* Nav */}
-        <nav
-          aria-label="Main navigation"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "4px",
-          }}
-        >
+        {/* Nav links */}
+        <nav aria-label="Main navigation" style={{ display: "flex", alignItems: "center", gap: "2px" }}>
           {navItems.map((item) => (
             <NavLink
               key={item.to}
@@ -104,27 +83,17 @@ export function Navbar() {
               style={({ isActive }) => ({
                 display: "inline-flex",
                 alignItems: "center",
-                gap: "6px",
                 padding: "6px 14px",
                 borderRadius: "var(--radius-md)",
-                fontFamily: "var(--font-mono)",
-                fontSize: "11px",
-                fontWeight: 700,
-                letterSpacing: "0.08em",
+                fontFamily: "var(--font-sans)",
+                fontSize: "13px",
+                fontWeight: isActive ? 500 : 400,
                 textDecoration: "none",
                 transition: "all 0.15s ease",
-                color: isActive
-                  ? "var(--color-amber)"
-                  : "var(--color-text-secondary)",
-                background: isActive
-                  ? "var(--color-amber-glow)"
-                  : "transparent",
-                border: isActive
-                  ? "1px solid rgba(245,158,11,0.2)"
-                  : "1px solid transparent",
+                color: isActive ? "var(--color-accent-dim)" : "var(--color-text-secondary)",
+                background: isActive ? "var(--color-accent-glow)" : "transparent",
               })}
             >
-              <span style={{ fontSize: "9px" }}>{item.icon}</span>
               {item.label}
             </NavLink>
           ))}

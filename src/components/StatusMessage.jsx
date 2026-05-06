@@ -1,7 +1,3 @@
-/**
- * StatusMessage — inline alert for error or info states
- * @param {{ type: "error" | "info", message: string }} props
- */
 export function StatusMessage({ type, message }) {
   if (!message) return null;
 
@@ -9,14 +5,24 @@ export function StatusMessage({ type, message }) {
     error: {
       color: "var(--color-negative)",
       bg: "var(--color-negative-bg)",
-      border: "rgba(248,113,113,0.2)",
-      icon: "✕",
+      border: "#F7C1C1",
+      icon: (
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style={{ flexShrink: 0, marginTop: "1px" }}>
+          <circle cx="7" cy="7" r="6" stroke="currentColor" strokeWidth="1.2" />
+          <path d="M7 4v3.5M7 9.5v.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+        </svg>
+      ),
     },
     info: {
-      color: "var(--color-amber)",
-      bg: "var(--color-amber-glow)",
-      border: "rgba(245,158,11,0.2)",
-      icon: "◆",
+      color: "var(--color-accent-dim)",
+      bg: "var(--color-accent-glow)",
+      border: "#9FE1CB",
+      icon: (
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style={{ flexShrink: 0, marginTop: "1px" }}>
+          <circle cx="7" cy="7" r="6" stroke="currentColor" strokeWidth="1.2" />
+          <path d="M7 6v4M7 4v.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+        </svg>
+      ),
     },
   };
 
@@ -30,19 +36,17 @@ export function StatusMessage({ type, message }) {
         display: "flex",
         alignItems: "flex-start",
         gap: "10px",
-        padding: "12px 16px",
+        padding: "12px 14px",
         background: s.bg,
-        border: `1px solid ${s.border}`,
+        border: `0.5px solid ${s.border}`,
         borderRadius: "var(--radius-md)",
         color: s.color,
-        fontFamily: "var(--font-mono)",
-        fontSize: "12px",
-        lineHeight: "1.6",
+        fontFamily: "var(--font-sans)",
+        fontSize: "13px",
+        lineHeight: 1.6,
       }}
     >
-      <span style={{ flexShrink: 0, fontWeight: 700, marginTop: "1px" }}>
-        {s.icon}
-      </span>
+      {s.icon}
       <span>{message}</span>
     </div>
   );

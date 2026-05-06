@@ -1,80 +1,81 @@
-/**
- * SentimentBadge
- * Displays a sentiment label with consistent color coding.
- *
- * @param {{ sentiment: string, size?: "sm" | "md" | "lg" }} props
- */
 export function SentimentBadge({ sentiment, size = "md" }) {
   const normalized = (sentiment || "").toLowerCase();
 
   const config = {
     positive: {
-      label: "POSITIVE",
+      label: "Positive",
       color: "var(--color-positive)",
       bg: "var(--color-positive-bg)",
-      icon: "▲",
+      border: "#9FE1CB",
     },
     negative: {
-      label: "NEGATIVE",
+      label: "Negative",
       color: "var(--color-negative)",
       bg: "var(--color-negative-bg)",
-      icon: "▼",
+      border: "#F7C1C1",
     },
     neutral: {
-      label: "NEUTRAL",
+      label: "Neutral",
       color: "var(--color-neutral)",
       bg: "var(--color-neutral-bg)",
-      icon: "●",
+      border: "#D3D1C7",
     },
     "very positive": {
-      label: "VERY POSITIVE",
+      label: "Very positive",
       color: "var(--color-positive)",
       bg: "var(--color-positive-bg)",
-      icon: "▲▲",
+      border: "#9FE1CB",
     },
     "very negative": {
-      label: "VERY NEGATIVE",
+      label: "Very negative",
       color: "var(--color-negative)",
       bg: "var(--color-negative-bg)",
-      icon: "▼▼",
+      border: "#F7C1C1",
     },
   };
 
   const current = config[normalized] || {
-    label: (sentiment || "UNKNOWN").toUpperCase(),
+    label: sentiment || "Unknown",
     color: "var(--color-text-muted)",
-    bg: "rgba(85,85,95,0.1)",
-    icon: "?",
+    bg: "var(--color-bg-elevated)",
+    border: "var(--color-border)",
   };
 
   const sizeStyles = {
-    sm: { fontSize: "10px", padding: "2px 8px", gap: "4px" },
-    md: { fontSize: "11px", padding: "4px 10px", gap: "6px" },
-    lg: { fontSize: "13px", padding: "6px 14px", gap: "8px" },
+    sm: { fontSize: "11px", padding: "2px 8px",  dotSize: "6px"  },
+    md: { fontSize: "12px", padding: "4px 10px", dotSize: "7px"  },
+    lg: { fontSize: "13px", padding: "5px 12px", dotSize: "8px"  },
   };
+
+  const s = sizeStyles[size];
 
   return (
     <span
       style={{
         display: "inline-flex",
         alignItems: "center",
-        gap: sizeStyles[size].gap,
-        padding: sizeStyles[size].padding,
-        fontSize: sizeStyles[size].fontSize,
-        fontFamily: "var(--font-mono)",
-        fontWeight: 700,
-        letterSpacing: "0.08em",
+        gap: "6px",
+        padding: s.padding,
+        fontSize: s.fontSize,
+        fontFamily: "var(--font-sans)",
+        fontWeight: 500,
         color: current.color,
         background: current.bg,
-        border: `1px solid ${current.color}30`,
-        borderRadius: "var(--radius-sm)",
+        border: `0.5px solid ${current.border}`,
+        borderRadius: "20px",
         whiteSpace: "nowrap",
         userSelect: "none",
       }}
     >
-      <span style={{ fontSize: size === "lg" ? "10px" : "8px" }}>
-        {current.icon}
-      </span>
+      <span
+        style={{
+          width: s.dotSize,
+          height: s.dotSize,
+          borderRadius: "50%",
+          background: current.color,
+          flexShrink: 0,
+        }}
+      />
       {current.label}
     </span>
   );

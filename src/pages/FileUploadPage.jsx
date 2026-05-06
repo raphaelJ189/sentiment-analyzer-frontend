@@ -115,7 +115,7 @@ function DropZone({ file, onFileSelect, disabled }) {
               color: "var(--color-text-muted)",
             }}
           >
-            {(file.size / 1024).toFixed(1)} KB — click to replace
+            {(file.size / 1024).toFixed(1)} KB. Click to replace
           </div>
         </div>
       ) : (
@@ -139,7 +139,7 @@ function DropZone({ file, onFileSelect, disabled }) {
               lineHeight: 1.6,
             }}
           >
-            Accepts .txt, .csv, .tsv — one sentence per line
+            Accepts .txt, .csv, .tsv. one sentence per line
           </div>
         </div>
       )}
@@ -195,7 +195,7 @@ export default function FileUploadPage() {
   return (
     <div>
       <PageHeader
-        tag="⬆ MODE / UPLOAD"
+        tag="MODE / UPLOAD"
         title="File Upload"
         subtitle="Upload a .txt file with one sentence per line. The backend will analyze each line and return a full result table."
       />
@@ -310,8 +310,8 @@ export default function FileUploadPage() {
           <span style={{ color: "var(--color-amber)", marginRight: "8px" }}>
             ◆
           </span>
-          Results will appear here after upload. Tip — your file must have one
-          sentence per line, UTF-8 encoded.
+          Results will appear here after upload. Tip: your file must have one
+          sentence per line
         </div>
       )}
     </div>

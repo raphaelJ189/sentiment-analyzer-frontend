@@ -2,10 +2,10 @@ import { useState, useCallback } from "react";
 import { analyzeBatch } from "../services/sentimentService";
 
 export function useBatchAnalysis() {
-  const [input, setInput] = useState(""); // raw textarea text (one sentence per line)
-  const [results, setResults] = useState(null); // Array<BatchSentenceResult>
+  const [input, setInput] = useState(""); 
+  const [results, setResults] = useState(null);
   const [apiError, setApiError] = useState(null);
-  const [status, setStatus] = useState("idle"); // idle | loading | success | error
+  const [status, setStatus] = useState("idle"); 
 
   const analyze = useCallback(async () => {
     const sentences = input

@@ -1,34 +1,31 @@
 import { SentimentBadge } from "./SentimentBadge";
 
-/**
- * BatchResultsTable
- * Renders a full batch analysis results table with stats bar.
- *
- * @param {{ results: Array<{ sentence: string, sentiment: string, status: string }> }} props
- */
 export function BatchResultsTable({ results }) {
   if (!results || results.length === 0) {
     return (
       <div
         style={{
-          padding: "40px",
+          padding: "48px 24px",
           textAlign: "center",
           color: "var(--color-text-muted)",
-          fontFamily: "var(--font-mono)",
+          fontFamily: "var(--font-sans)",
           fontSize: "13px",
-          border: "1px dashed var(--color-border)",
+          border: "0.5px dashed var(--color-border)",
           borderRadius: "var(--radius-lg)",
+          background: "var(--color-bg-surface)",
         }}
       >
-        <div style={{ fontSize: "28px", marginBottom: "12px", opacity: 0.4 }}>
-          ◌
-        </div>
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"
+          style={{ margin: "0 auto 12px", display: "block", opacity: 0.3 }}>
+          <rect x="4" y="8" width="24" height="3" rx="1.5" fill="currentColor" />
+          <rect x="4" y="14.5" width="24" height="3" rx="1.5" fill="currentColor" />
+          <rect x="4" y="21" width="16" height="3" rx="1.5" fill="currentColor" />
+        </svg>
         No results to display
       </div>
     );
   }
 
-  // Summary counts
   const counts = results.reduce(
     (acc, r) => {
       const key = (r.sentiment || "").toLowerCase();
@@ -44,36 +41,31 @@ export function BatchResultsTable({ results }) {
   const total = results.length;
 
   return (
-    <div className="animate-fade-in" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-      {/* Stats bar */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(4, 1fr)",
-          gap: "8px",
-        }}
-      >
+    <div className="animate-fade-in" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+
+      {/* Stats */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "8px" }}>
         {[
-          { label: "TOTAL", value: total, color: "var(--color-text-secondary)" },
-          { label: "POSITIVE", value: counts.positive, color: "var(--color-positive)" },
-          { label: "NEGATIVE", value: counts.negative, color: "var(--color-negative)" },
-          { label: "NEUTRAL", value: counts.neutral, color: "var(--color-neutral)" },
+          { label: "Total",    value: total,           color: "var(--color-text-primary)"   },
+          { label: "Positive", value: counts.positive, color: "var(--color-positive)"       },
+          { label: "Negative", value: counts.negative, color: "var(--color-negative)"       },
+          { label: "Neutral",  value: counts.neutral,  color: "var(--color-neutral)"        },
         ].map((stat) => (
           <div
             key={stat.label}
             style={{
-              padding: "12px",
-              background: "var(--color-bg-elevated)",
-              border: "1px solid var(--color-border-subtle)",
-              borderRadius: "var(--radius-md)",
+              padding: "14px 12px",
+              background: "var(--color-bg-surface)",
+              border: "0.5px solid var(--color-border)",
+              borderRadius: "var(--radius-lg)",
               textAlign: "center",
             }}
           >
             <div
               style={{
-                fontFamily: "var(--font-display)",
+                fontFamily: "var(--font-sans)",
                 fontSize: "22px",
-                fontWeight: 700,
+                fontWeight: 500,
                 color: stat.color,
                 lineHeight: 1,
               }}
@@ -82,11 +74,10 @@ export function BatchResultsTable({ results }) {
             </div>
             <div
               style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: "9px",
+                fontFamily: "var(--font-sans)",
+                fontSize: "11px",
                 color: "var(--color-text-muted)",
                 marginTop: "4px",
-                letterSpacing: "0.1em",
               }}
             >
               {stat.label}
@@ -99,160 +90,101 @@ export function BatchResultsTable({ results }) {
       {total > 0 && (
         <div
           style={{
-            height: "4px",
+            height: "3px",
             borderRadius: "2px",
             background: "var(--color-bg-muted)",
             overflow: "hidden",
             display: "flex",
           }}
         >
-          <div
-            style={{
-              width: `${(counts.positive / total) * 100}%`,
-              background: "var(--color-positive)",
-              transition: "width 0.5s ease",
-            }}
-          />
-          <div
-            style={{
-              width: `${(counts.negative / total) * 100}%`,
-              background: "var(--color-negative)",
-              transition: "width 0.5s ease",
-            }}
-          />
-          <div
-            style={{
-              width: `${(counts.neutral / total) * 100}%`,
-              background: "var(--color-neutral)",
-              transition: "width 0.5s ease",
-            }}
-          />
+          <div style={{ width: `${(counts.positive / total) * 100}%`, background: "var(--color-positive)", transition: "width 0.5s ease" }} />
+          <div style={{ width: `${(counts.negative / total) * 100}%`, background: "var(--color-negative)", transition: "width 0.5s ease" }} />
+          <div style={{ width: `${(counts.neutral  / total) * 100}%`, background: "var(--color-neutral)",  transition: "width 0.5s ease" }} />
         </div>
       )}
 
       {/* Table */}
       <div
         style={{
-          border: "1px solid var(--color-border-subtle)",
+          border: "0.5px solid var(--color-border)",
           borderRadius: "var(--radius-lg)",
           overflow: "hidden",
         }}
       >
-        {/* Table header */}
+        {/* Header */}
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "40px 1fr 130px 80px",
+            gridTemplateColumns: "40px 1fr 140px 80px",
             padding: "10px 16px",
-            background: "var(--color-bg-muted)",
-            borderBottom: "1px solid var(--color-border)",
-            fontFamily: "var(--font-mono)",
-            fontSize: "10px",
-            letterSpacing: "0.1em",
+            background: "var(--color-bg-surface)",
+            borderBottom: "0.5px solid var(--color-border)",
+            fontFamily: "var(--font-sans)",
+            fontSize: "11px",
             color: "var(--color-text-muted)",
-            fontWeight: 700,
+            fontWeight: 500,
           }}
         >
           <span>#</span>
-          <span>SENTENCE</span>
-          <span>SENTIMENT</span>
-          <span>STATUS</span>
+          <span>Sentence</span>
+          <span>Sentiment</span>
+          <span>Status</span>
         </div>
 
-        {/* Table rows */}
-        <div
-          style={{
-            maxHeight: "400px",
-            overflowY: "auto",
-          }}
-        >
+        {/* Rows */}
+        <div style={{ maxHeight: "400px", overflowY: "auto" }}>
           {results.map((row, idx) => (
             <div
               key={idx}
               style={{
                 display: "grid",
-                gridTemplateColumns: "40px 1fr 130px 80px",
-                padding: "12px 16px",
-                borderBottom:
-                  idx < results.length - 1
-                    ? "1px solid var(--color-border-subtle)"
-                    : "none",
+                gridTemplateColumns: "40px 1fr 140px 80px",
+                padding: "11px 16px",
+                borderBottom: idx < results.length - 1 ? "0.5px solid var(--color-border-subtle)" : "none",
                 alignItems: "center",
-                background:
-                  idx % 2 === 0
-                    ? "var(--color-bg-surface)"
-                    : "var(--color-bg-elevated)",
-                transition: "background 0.15s ease",
-                gap: "8px",
+                background: idx % 2 === 0 ? "var(--color-bg-base)" : "var(--color-bg-surface)",
+                transition: "background 0.1s ease",
+                cursor: "default",
               }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = "var(--color-bg-muted)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background =
-                  idx % 2 === 0
-                    ? "var(--color-bg-surface)"
-                    : "var(--color-bg-elevated)";
-              }}
+              onMouseEnter={(e) => { e.currentTarget.style.background = "var(--color-bg-elevated)"; }}
+              onMouseLeave={(e) => { e.currentTarget.style.background = idx % 2 === 0 ? "var(--color-bg-base)" : "var(--color-bg-surface)"; }}
             >
-              {/* Index */}
-              <span
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: "11px",
-                  color: "var(--color-text-muted)",
-                }}
-              >
+              <span style={{ fontFamily: "var(--font-sans)", fontSize: "12px", color: "var(--color-text-muted)" }}>
                 {String(idx + 1).padStart(2, "0")}
               </span>
 
-              {/* Sentence */}
               <span
                 style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: "12px",
+                  fontFamily: "var(--font-sans)",
+                  fontSize: "13px",
                   color: "var(--color-text-primary)",
                   overflow: "hidden",
                   textOverflow: "ellipsis",
                   whiteSpace: "nowrap",
-                  paddingRight: "8px",
+                  paddingRight: "12px",
                 }}
                 title={row.sentence}
               >
                 {row.sentence || "—"}
               </span>
 
-              {/* Sentiment badge */}
               <span>
                 {row.sentiment ? (
                   <SentimentBadge sentiment={row.sentiment} size="sm" />
                 ) : (
-                  <span
-                    style={{
-                      fontSize: "11px",
-                      color: "var(--color-text-muted)",
-                      fontFamily: "var(--font-mono)",
-                    }}
-                  >
-                    —
-                  </span>
+                  <span style={{ fontSize: "12px", color: "var(--color-text-muted)", fontFamily: "var(--font-sans)" }}>—</span>
                 )}
               </span>
 
-              {/* Status */}
               <span
                 style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: "10px",
-                  letterSpacing: "0.06em",
-                  color:
-                    row.status === "OK"
-                      ? "var(--color-positive)"
-                      : "var(--color-negative)",
-                  fontWeight: 700,
+                  fontFamily: "var(--font-sans)",
+                  fontSize: "12px",
+                  fontWeight: 500,
+                  color: row.status === "OK" ? "var(--color-positive)" : "var(--color-negative)",
                 }}
               >
-                {row.status === "OK" ? "✓ OK" : "✕ FAIL"}
+                {row.status === "OK" ? "OK" : "Failed"}
               </span>
             </div>
           ))}

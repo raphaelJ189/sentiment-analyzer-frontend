@@ -84,7 +84,7 @@ export default function SingleAnalysisPage() {
   return (
     <div>
       <PageHeader
-        tag="◉ MODE / SINGLE"
+        tag="MODE / SINGLE"
         title="Text Analysis"
         subtitle="Enter a sentence or paragraph. The engine will classify its overall sentiment using Stanford NLP."
       />
@@ -165,7 +165,7 @@ export default function SingleAnalysisPage() {
               color: "var(--color-text-muted)",
             }}
           >
-            {text.length} chars — Ctrl+Enter to analyze
+            {text.length} chars - Ctrl+Enter to analyze
           </span>
 
           {/* Buttons */}

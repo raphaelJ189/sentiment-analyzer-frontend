@@ -62,7 +62,7 @@ export default function BatchAnalysisPage() {
   return (
     <div>
       <PageHeader
-        tag="▤ MODE / BATCH"
+        tag="MODE / BATCH"
         title="Batch Analysis"
         subtitle="Enter one sentence per line. All sentences will be analyzed in a single request and results displayed in the table below."
       />
@@ -90,7 +90,7 @@ export default function BatchAnalysisPage() {
             fontWeight: 700,
           }}
         >
-          SENTENCES — ONE PER LINE
+          SENTENCES - ONE PER LINE
         </label>
 
         <textarea

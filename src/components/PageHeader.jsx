@@ -1,25 +1,22 @@
-/**
- * PageHeader — consistent page title block
- * @param {{ title: string, subtitle: string, tag: string }} props
- */
 export function PageHeader({ title, subtitle, tag }) {
   return (
     <div
       style={{
         marginBottom: "32px",
         paddingBottom: "24px",
-        borderBottom: "1px solid var(--color-border-subtle)",
+        borderBottom: "0.5px solid var(--color-border)",
       }}
     >
       {tag && (
         <div
           style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: "10px",
-            letterSpacing: "0.15em",
-            color: "var(--color-amber)",
+            fontFamily: "var(--font-sans)",
+            fontSize: "11px",
+            letterSpacing: "0.06em",
+            textTransform: "uppercase",
+            color: "var(--color-accent)",
             marginBottom: "8px",
-            fontWeight: 700,
+            fontWeight: 500,
           }}
         >
           {tag}
@@ -27,12 +24,12 @@ export function PageHeader({ title, subtitle, tag }) {
       )}
       <h1
         style={{
-          fontFamily: "var(--font-display)",
-          fontSize: "clamp(24px, 4vw, 36px)",
-          fontWeight: 800,
+          fontFamily: "var(--font-sans)",
+          fontSize: "clamp(22px, 4vw, 30px)",
+          fontWeight: 500,
           color: "var(--color-text-primary)",
-          letterSpacing: "-0.03em",
-          lineHeight: 1.1,
+          letterSpacing: "-0.02em",
+          lineHeight: 1.15,
           marginBottom: subtitle ? "8px" : 0,
         }}
       >
@@ -41,11 +38,12 @@ export function PageHeader({ title, subtitle, tag }) {
       {subtitle && (
         <p
           style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: "13px",
+            fontFamily: "var(--font-sans)",
+            fontSize: "14px",
             color: "var(--color-text-secondary)",
-            lineHeight: 1.7,
-            maxWidth: "560px",
+            lineHeight: 1.6,
+            maxWidth: "520px",
+            margin: 0,
           }}
         >
           {subtitle}
