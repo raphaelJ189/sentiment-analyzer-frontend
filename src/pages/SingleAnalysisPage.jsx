@@ -62,7 +62,7 @@ function SingleResultCard({ sentiment }) {
           lineHeight: 1.6,
         }}
       >
-        Classified via Stanford CoreNLP pipeline — sentiment/parse annotators
+        Classified via Stanford CoreNLP pipeline.
       </div>
     </div>
   );
